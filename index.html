@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalorieViz | Food Calories Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">CalorieViz</span>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalCalories">0</span>
+                    <span class="stat-label">kcal</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="totalItems">0</span>
+                    <span class="stat-label">items</span>
+                </div>
+            </div>
+            <button class="btn-reset" id="resetBtn">🔄 Reset</button>
+        </header>
+
+        <main class="bento-grid">
+            <!-- Search Card - NEW! -->
+            <div class="card search-card">
+                <h2 class="card-title">🔍 Find Calories</h2>
+                <div class="search-box">
+                    <input type="text" id="foodSearch" placeholder="Search food (e.g., Roti, Paneer)..." autocomplete="off">
+                </div>
+                <div class="search-results" id="searchResults">
+                    <p class="search-hint">Type a food name to see calories</p>
+                </div>
+            </div>
+
+            <!-- Input Card -->
+            <div class="card input-card">
+                <h2 class="card-title">Add Food</h2>
+                <div class="input-group">
+                    <input type="text" id="foodName" placeholder="Food name..." autocomplete="off">
+                    <input type="number" id="foodCalories" placeholder="Calories" min="0">
+                    <input type="number" id="foodQuantity" placeholder="Qty" min="1" value="1">
+                </div>
+                <button class="btn-add" id="addBtn">
+                    <span>+</span> Add to List
+                </button>
+            </div>
+
+            <!-- Display Card -->
+            <div class="card display-card">
+                <h2 class="card-title">Energy Level</h2>
+                <div class="calorie-visual">
+                    <div class="calorie-ring">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="ring-bg" cx="50" cy="50" r="45"/>
+                            <circle class="ring-progress" cx="50" cy="50" r="45" id="ringProgress"/>
+                        </svg>
+                        <div class="calorie-number">
+                            <span id="displayCalories">0</span>
+                            <small>kcal</small>
+                        </div>
+                    </div>
+                    <div class="energy-bars">
+                        <div class="bar-container">
+                            <div class="bar-fill" data-level="low"></div>
+                            <span class="bar-label">Low</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" data-level="medium"></div>
+                            <span class="bar-label">Med</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" data-level="high"></div>
+                            <span class="bar-label">High</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Add -->
+            <div class="card quick-add-card">
+                <h2 class="card-title">Quick Add (per piece)</h2>
+                <div class="quick-foods">
+                    <button class="quick-btn" data-food="Apple" data-calories="95">
+                        <span class="food-emoji">🍎</span>
+                        <span class="food-name">Apple</span>
+                        <span class="food-cals">95 kcal</span>
+                    </button>
+                    <button class="quick-btn" data-food="Banana" data-calories="105">
+                        <span class="food-emoji">🍌</span>
+                        <span class="food-name">Banana</span>
+                        <span class="food-cals">105 kcal</span>
+                    </button>
+                    <button class="quick-btn" data-food="Chapati" data-calories="70">
+                        <span class="food-emoji">🫓</span>
+                        <span class="food-name">Chapati</span>
+                        <span class="food-cals">70 kcal</span>
+                    </button>
+                    <button class="quick-btn" data-food="Rice" data-calories="130">
+                        <span class="food-emoji">🍚</span>
+                        <span class="food-name">Rice</span>
+                        <span class="food-cals">130 kcal</span>
+                    </button>
+                    <button class="quick-btn" data-food="Pizza" data-calories="285">
+                        <span class="food-emoji">🍕</span>
+                        <span class="food-name">Pizza</span>
+                        <span class="food-cals">285 kcal</span>
+                    </button>
+                    <button class="quick-btn" data-food="Burger" data-calories="540">
+                        <span class="food-emoji">🍔</span>
+                        <span class="food-name">Burger</span>
+                        <span class="food-cals">540 kcal</span>
+                    </button>
+                    <button class="quick-btn" data-food="Samosa" data-calories="150">
+                        <span class="food-emoji">🥟</span>
+                        <span class="food-name">Samosa</span>
+                        <span class="food-cals">150 kcal</span>
+                    </button>
+                    <button class="quick-btn" data-food="Dal" data-calories="110">
+                        <span class="food-emoji">🥘</span>
+                        <span class="food-name">Dal</span>
+                        <span class="food-cals">110 kcal</span>
+                    </button>
+                    <button class="quick-btn" data-food="Egg" data-calories="70">
+                        <span class="food-emoji">🥚</span>
+                        <span class="food-name">Egg</span>
+                        <span class="food-cals">70 kcal</span>
+                    </button>
+                    <button class="quick-btn" data-food="Salad" data-calories="150">
+                        <span class="food-emoji">🥗</span>
+                        <span class="food-name">Salad</span>
+                        <span class="food-cals">150 kcal</span>
+                    </button>
+                    <button class="quick-btn" data-food="Noodles" data-calories="320">
+                        <span class="food-emoji">🍜</span>
+                        <span class="food-name">Noodles</span>
+                        <span class="food-cals">320 kcal</span>
+                    </button>
+                    <button class="quick-btn" data-food="Paratha" data-calories="150">
+                        <span class="food-emoji">🫓</span>
+                        <span class="food-name">Paratha</span>
+                        <span class="food-cals">150 kcal</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Food List -->
+            <div class="card list-card">
+                <h2 class="card-title">Today's Food</h2>
+                <div class="food-list" id="foodList">
+                    <div class="empty-state">
+                        <span class="empty-icon">🍽️</span>
+                        <p>No food added yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goal Card -->
+            <div class="card goal-card">
+                <h2 class="card-title">Daily Goal</h2>
+                <div class="goal-input-wrapper">
+                    <input type="number" id="goalInput" placeholder="Set goal (e.g. 2000)" min="500" max="5000">
+                    <button class="btn-set-goal" id="setGoalBtn">Set</button>
+                </div>
+                <div class="goal-visual">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="goalProgress"></div>
+                        <span class="progress-text" id="goalText">0 / 2000 kcal</span>
+                    </div>
+                    <div class="goal-info">
+                        <div class="goal-stat">
+                            <span class="goal-value" id="remainingCalories">2000</span>
+                            <span class="goal-label">Remaining</span>
+                        </div>
+                        <div class="goal-stat">
+                            <span class="goal-value" id="consumedPercent">0</span>
+                            <span class="goal-label">% Done</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips -->
+            <div class="card tips-card">
+                <h2 class="card-title">💡 Tips</h2>
+                <div class="tips-column">
+                    <p>🥗 Mix veggies with protein for energy</p>
+                    <p>💧 Drink water before meals</p>
+                    <p>🏃 Small walks after meals</p>
+                </div>
+                <br>
+                <div class="tips-column">
+                    <p>⏰ Follow meal timing</p>
+                    <p>🍽️ Eat slowly for digestion</p>
+                    <p>💤 Get good sleep</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="script.js"></script>
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Created by <span>Ayushi Jain</span> ⚡</p>
+    </footer>
+</body>
+</html>
